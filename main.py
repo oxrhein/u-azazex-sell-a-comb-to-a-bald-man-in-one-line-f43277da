@@ -46,6 +46,11 @@ def check_line(line: str) -> None:
     # A pitch has to close: the price must be stated as an offer
     # ("only $19"), not buried as a bare number the buyer must find.
     assert "only $19" in line.lower(), "entry must state the price as an offer"
+    # A one-breath pitch reads flat with a stumble in the middle: no
+    # double space anywhere, and the twist must sit at the very end —
+    # the camel is the punchline, so nothing may follow it.
+    assert "  " not in line, "entry must not contain a double space"
+    assert line.lower().endswith("for your camel."), "entry must end on the twist"
     # The pitch's three beats must all be in the line: the product
     # and its price, a reason to buy, and the camel twist at the end.
     lowered = line.lower()
